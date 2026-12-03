@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05291e">
+<title>نور القرآن</title>
+<style>
+:root{--bg:#041d16;--panel:#0b3528;--panel2:#104332;--gold:#e5b957;--gold2:#f5d98e;--text:#fff4d9;--muted:#d5c9a9;--page:#fff8e9;--ink:#263c2e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#15513b,#06291e 48%,var(--bg));color:var(--text);font-family:system-ui,"Noto Naskh Arabic",serif;min-height:100vh;padding:12px 12px 88px}
+body.light{--bg:#eee8d8;--panel:#fffaf0;--panel2:#eee3c8;--text:#19372b;--muted:#58695e;background:#eee8d8}
+button,select,input{font:inherit}button{cursor:pointer}.top,.main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.small,.action{background:var(--panel);border:1px solid var(--gold);color:var(--text);padding:9px 12px;border-radius:14px}
+.hero{text-align:center;padding:17px 10px 20px;border:1px solid var(--gold);border-radius:25px;margin:12px 0;background:linear-gradient(145deg,#124632dd,#031b14ee);box-shadow:0 0 24px #d9aa3b22}
+.symbol{font-size:32px;color:var(--gold)}.book{font-size:48px}h1{font-size:34px;color:var(--gold2);margin:3px}p{color:var(--muted);line-height:1.8;margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:100px;border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,var(--panel2),var(--panel));color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px}.tile span{font-size:27px}.tile small{color:var(--muted)}
+.panel{display:none;margin:14px auto 0;background:var(--panel);border:1px solid var(--gold);border-radius:19px;padding:15px;min-height:220px;max-width:760px}.panel.active{display:block}.panel h2{margin:0 0 9px;color:var(--gold2)}
+.action{margin:4px 2px}.field{width:100%;padding:11px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--gold);margin:6px 0}.note{font-size:12px;border-right:3px solid var(--gold);padding-right:9px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#031810f5;border-top:1px solid var(--gold);padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:none;color:#f0d18a;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom small{font-size:10px}
+.reader-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quran-page{background:var(--page);color:var(--ink);border:5px double #b58a3e;border-radius:8px;padding:14px;margin:12px auto;max-width:600px;min-height:350px;box-shadow:0 8px 24px #0005}.quran-head{text-align:center;border-bottom:1px solid #b58a3e;padding:4px 0 9px;color:#7c5b28}.surah-title{text-align:center;color:#8a6429;font-size:23px;margin:15px 0}.basmala{text-align:center;font-size:23px;margin:12px 0;color:#76572a}.ayahs{font-size:25px;line-height:2.25;text-align:justify;color:#263c2e}.ayah{cursor:pointer;border-radius:6px;padding:0 2px}.ayah.selected{background:#f2dfad}.ayah-mark{color:#9a742f;white-space:nowrap;font-size:19px}.quran-foot{text-align:center;color:#8a6429;margin-top:15px;font-size:13px}.quran-page.style-kharraz{border:6px double #477f91;box-shadow:inset 0 0 0 3px #e6a9c4,0 8px 24px #0005}.quran-page.style-kharraz .quran-head{color:#356d86;border-bottom:3px double #d58eaf}.quran-page.style-hafs{border:5px double #777;border-radius:2px;box-shadow:inset 0 0 0 2px #ddd,0 8px 24px #0005}.quran-page.style-hafs .quran-head{color:#222;border-bottom:1px solid #777}.quran-page.style-warsh{border:6px double #b77d9c;box-shadow:inset 0 0 0 3px #e9c3d4,0 8px 24px #0005}.quran-page.style-warsh .quran-head{color:#985c7b;border-bottom:3px double #d8a5bc}.quran-page.style-uthmani{border:6px double #b58a3e;box-shadow:inset 0 0 0 2px #e5c77e,0 8px 24px #0005}
+.status{padding:10px;background:var(--panel2);border-radius:12px;margin:8px 0;color:var(--muted);font-size:13px}.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rowline>*{flex:1}.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.surah-item{background:var(--panel2);color:var(--text);border:1px solid #b58a3e;border-radius:12px;padding:10px;text-align:right}.surah-item small{display:block;color:var(--muted)}.counter{text-align:center;font-size:34px;color:var(--gold2);font-weight:bold;margin:12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.surah-list{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="small" id="themeBtn">☾ الوضع الليلي</button><strong style="color:var(--gold2)">۞ نور القرآن ۞</strong><button class="small" data-open="settings">⚙ الإعدادات</button>
+</header>
+<main class="main">
+<section id="home" class="hero screen"><div class="symbol">۞</div><div class="book">📖</div><h1>نور القرآن</h1><p>رفيقك للقراءة والذكر والحفظ والمراجعة</p><div id="dailyAyah" class="status">جارٍ تحميل آية اليوم…</div><button class="action" data-open="mushaf">ابدأ القراءة</button></section>
+<section id="homeTiles" class="grid screen">
+<button class="tile" data-open="mushaf"><span>📖</span><b>القرآن الكريم</b><small>السور والآيات كاملة</small></button>
+<button class="tile" data-open="reciters"><span>🎧</span><b>القرّاء والتلاوات</b><small>اختيار الرواية والقارئ</small></button>
+<button class="tile" data-open="review"><span>📚</span><b>الحفظ والمراجعة</b><small>متابعة التقدم</small></button>
+<button class="tile" data-open="favorites"><span>⭐</span><b>المفضلة</b><small>آياتك المحفوظة</small></button>
+<button class="tile" data-open="adhkar"><span>🤲</span><b>الأذكار</b><small>أذكار وعدّاد تسبيح</small></button>
+<button class="tile" data-open="qibla"><span>🕋</span><b>القبلة</b><small>اتجاه القبلة</small></button>
+<button class="tile" data-open="settings"><span>⚙️</span><b>الإعدادات</b><small>الرواية والخط والعرض</small></button>
+</section>
+
+<section class="panel" id="mushaf">
+<button class="action" data-open="home">← الرئيسية</button><h2>القرآن الكريم</h2>
+<div class="reader-tools">
+<input class="field" id="surahSearch" placeholder="🔍 ابحث عن سورة..." aria-label="ابحث عن سورة">
+<select class="field" id="surahSelect" aria-label="اختر السورة"></select>
+</div>
+<label for="mushafStyle">اختر شكل المصحف</label><select class="field" id="mushafStyle"><option value="kharraz">الخراز</option><option value="hafs">حفص</option><option value="warsh">ورش</option><option value="uthmani">العثماني</option></select>\n<div class="rowline"><select class="field" id="riwaya"><option value="quran-uthmani">النص العثماني</option><option value="quran-simple">النص المبسط</option></select><button class="action" id="resumeBtn">آخر موضع قراءة</button></div>
+<div class="quran-page">
+<div class="quran-head" id="mushafHeading">مصحف نور القرآن</div><div class="surah-title" id="surahTitle">اختر سورة للبدء</div><div class="basmala" id="basmala"></div><div class="ayahs" id="ayahText">يتم جلب نص القرآن من مصدر إلكتروني موثوق عند توفر الإنترنت.</div><div class="quran-foot" id="ayahFoot"></div>
+</div>
+<div class="rowline"><button class="action" id="prevSurah">السورة السابقة</button><button class="action" id="nextSurah">السورة التالية</button></div>
+<div class="status" id="quranStatus">يتطلب تحميل النص أول مرة اتصالاً بالإنترنت. بعد فتح السورة تُحفظ محلياً للقراءة دون اتصال على هذا الجهاز.</div>
+<div class="rowline"><button class="action" id="copyAyah">نسخ الآية المحددة</button><button class="action" id="favoriteAyah">☆ أضف للمفضلة</button><button class="action" id="shareAyah">مشاركة الآية</button></div>
+<p class="note">يمكنك التبديل بين أشكال الخراز وحفص وورش والعثماني من القائمة أعلاه. هذا الاختيار يغيّر إطار عرض الصفحة فقط حالياً؛ أما مطابقة صفحات كل مصحف حرفياً فتحتاج إلى ملفات صفحات كاملة وموثقة لكل نسخة، وسيبقى النص الحالي من المصدر الإلكتروني المختار.</p>
+</section>
+
+<section class="panel" id="reciters"><button class="action" data-open="home">← الرئيسية</button><h2>القرّاء والتلاوات</h2>
+<label>الرواية / نوع التلاوة</label><select class="field" id="reciterRiwaya"><option value="ar.alafasy">حفص – مشاري العفاسي</option><option value="ar.husary">حفص – محمود خليل الحصري</option><option value="ar.abdurrahmaansudais">حفص – عبدالرحمن السديس</option><option value="ar.mahermuaiqly">حفص – ماهر المعيقلي</option></select>
+<label>السورة</label><select class="field" id="audioSurah"></select><audio id="audioPlayer" controls preload="none" style="width:100%"></audio>
+<p class="note">التلاوات المتاحة هنا مرتبطة بمعرّفات القرّاء في الخدمة. خيارات ورش وقالون تحتاج مصادر صوتية موثقة خاصة بكل رواية قبل تفعيلها.</p>
+</section>
+
+<section class="panel" id="review"><button class="action" data-open="home">← الرئيسية</button><h2>الحفظ والمراجعة</h2>
+<p>سجّل ما أنجزته لمتابعة تقدمك.</p><label>السورة</label><select class="field" id="reviewSurah"></select><div class="rowline"><div><label>من آية</label><input class="field" id="fromAyah" type="number" min="1" value="1"></div><div><label>إلى آية</label><input class="field" id="toAyah" type="number" min="1" value="5"></div></div>
+<label>نوع الإنجاز</label><select class="field" id="reviewType"><option>حفظ جديد</option><option>مراجعة</option><option>تثبيت</option></select><button class="action" id="saveReview">حفظ الإنجاز</button><div class="status" id="reviewProgress">لا توجد جلسات مسجلة بعد.</div><div id="reviewLog"></div>
+</section>
+
+<section class="panel" id="favorites"><button class="action" data-open="home">← الرئيسية</button><h2>الآيات المفضلة ⭐</h2><div id="favoriteList" class="status">لا توجد آيات مفضلة بعد.</div></section>
+
+<section class="panel" id="adhkar"><button class="action" data-open="home">← الرئيسية</button><h2>الأذكار والتسبيح</h2>
+<select class="field" id="dhikrCategory"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="sleep">أذكار النوم</option><option value="tasbih">التسبيح والاستغفار</option></select>
+<div class="status" style="text-align:center"><p id="dhikrText" style="font-size:22px;color:var(--gold2)">سبحان الله</p><div id="dhikrHint">العدد المستهدف: ٣٣</div><div class="counter" id="dhikrCount">٠</div><button class="action" id="dhikrPlus">سبّح</button><button class="action" id="dhikrReset">إعادة</button></div>
+</section>
+
+<section class="panel" id="qibla"><button class="action" data-open="home">← الرئيسية</button><h2>اتجاه القبلة 🕋</h2><p>أدخل إحداثيات موقعك لحساب الاتجاه التقريبي للكعبة.</p><input class="field" id="lat" type="number" step="any" placeholder="خط العرض"><input class="field" id="lng" type="number" step="any" placeholder="خط الطول"><button class="action" id="calcQibla">احسب اتجاه القبلة</button><div class="counter" id="qiblaResult">—</div><p class="note">تحديد الاتجاه بالبوصلة يعتمد على دعم مستشعر الهاتف وإذن الموقع، وقد يحتاج معايرة.</p></section>
+
+<section class="panel" id="settings"><button class="action" data-open="home">← الرئيسية</button><h2>الإعدادات</h2>
+<label>حجم خط الآيات</label><input class="field" id="fontSize" type="range" min="20" max="38" value="25">
+<label>الرواية الافتراضية</label><select class="field" id="defaultRiwaya"><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option><option value="qalun">قالون عن نافع</option></select>
+<label>الرسم</label><select class="field" id="scriptChoice"><option value="uthmani">الرسم العثماني</option><option value="simple">الرسم المبسط</option></select>
+<button class="action" id="saveSettings">حفظ الإعدادات</button><p class="note">تنبيه: اختيار ورش أو قالون لا يغيّر النص إلى تلك الرواية في هذه النسخة؛ يلزم إضافة نص قرآني موثّق خاص بكل رواية.</p></section>
+</main>
+<nav class="bottom"><button data-open="home">⌂<small>الرئيسية</small></button><button data-open="mushaf">📖<small>القرآن</small></button><button data-open="review">📚<small>المراجعة</small></button><button data-open="adhkar">🤲<small>الأذكار</small></button><button data-open="favorites">⭐<small>المفضلة</small></button></nav>
+<script>
+const $=id=>document.getElementById(id),store={get(k,d){try{return JSON.parse(localStorage.getItem('noor_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('noor_'+k,JSON.stringify(v))}};\nfunction applyMushafStyle(value){const page=document.querySelector('.quran-page');page.classList.remove('style-kharraz','style-hafs','style-warsh','style-uthmani');page.classList.add('style-'+value);store.set('mushafStyle',value)}
+const panels=[...document.querySelectorAll('.panel')],screens=[...document.querySelectorAll('.screen')];
+function openPage(id){screens.forEach(x=>x.style.display=id==='home'?'':'none');panels.forEach(x=>x.classList.toggle('active',x.id===id));if(id==='favorites')renderFavorites();if(id==='review')renderReviews();window.scrollTo(0,0)}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
+const surahNames=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+function fillSelect(el){surahNames.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' - '+n;el.append(o)})}
+[$('surahSelect'),$('audioSurah'),$('reviewSurah')].forEach(fillSelect);
+let currentSurah=Number(store.get('lastSurah',1)),currentAyah=1,selectedAyah=null,currentData=null;
+const digits=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function loadSurah(num){
+ currentSurah=Math.max(1,Math.min(114,Number(num)));$('surahSelect').value=currentSurah;$('mushafHeading').textContent='نور القرآن · '+surahNames[currentSurah-1];$('surahTitle').textContent=surahNames[currentSurah-1];$('ayahText').textContent='جارٍ تحميل السورة…';$('quranStatus').textContent='يتم الاتصال بمصدر نص القرآن…';
+ const edition=$('riwaya').value||'quran-uthmani';
+ try{
+  const cached=store.get('surah_'+edition+'_'+currentSurah,null);
+  let data=cached;
+  if(!data){const r=await fetch('https://api.alquran.cloud/v1/surah/'+currentSurah+'/'+edition);if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');data=j.data;store.set('surah_'+edition+'_'+currentSurah,data)}
+  currentData=data;renderAyahs(data);store.set('lastSurah',currentSurah);store.set('lastAyah',1);$('quranStatus').textContent='تم تحميل السورة وحفظها على هذا الجهاز؛ يمكن فتحها لاحقاً دون إنترنت.';
+ }catch(e){if(cached){currentData=cached;renderAyahs(cached);$('quranStatus').textContent='تعذّر الاتصال؛ عُرضت النسخة المحفوظة دون إنترنت.'}else{$('ayahText').textContent='تعذّر تحميل السورة. تحقق من اتصال الإنترنت ثم أعد المحاولة.';$('quranStatus').textContent='لا توجد نسخة محفوظة لهذه السورة على الجهاز بعد.'}}
+}
+function renderAyahs(data){$('surahTitle').textContent=data.name||surahNames[currentSurah-1];$('ayahText').innerHTML='';data.ayahs.forEach(a=>{const s=document.createElement('span');s.className='ayah';s.dataset.number=a.numberInSurah;s.textContent=a.text+' ';s.addEventListener('click',()=>selectAyah(a,s));$('ayahText').append(s);const mark=document.createElement('span');mark.className='ayah-mark';mark.textContent='۞'+digits(a.numberInSurah)+' ';$('ayahText').append(mark)});$('ayahFoot').textContent='سورة '+surahNames[currentSurah-1]+' · '+digits(data.ayahs.length)+' آية'}
+function selectAyah(a,node){document.querySelectorAll('.ayah.selected').forEach(x=>x.classList.remove('selected'));node.classList.add('selected');selectedAyah={surah:currentSurah,number:a.numberInSurah,text:a.text,name:surahNames[currentSurah-1]};currentAyah=a.numberInSurah;store.set('lastAyah',currentAyah);$('quranStatus').textContent='الآية المحددة: '+digits(currentAyah)+' من سورة '+selectedAyah.name}
+$('surahSelect').addEventListener('change',e=>loadSurah(e.target.value));$('surahSearch').addEventListener('input',e=>{const q=e.target.value.trim();const opts=[...$('surahSelect').options];const found=opts.find(o=>o.textContent.includes(q));if(q&&found){$('surahSelect').value=found.value}});
+$('prevSurah').onclick=()=>loadSurah(currentSurah-1);$('nextSurah').onclick=()=>loadSurah(currentSurah+1);$('resumeBtn').onclick=async()=>{await loadSurah(store.get('lastSurah',1));const n=store.get('lastAyah',1);const node=document.querySelector('.ayah[data-number="'+n+'"]');if(node){node.scrollIntoView({behavior:'smooth',block:'center'});node.click()}};
+$('riwaya').onchange=()=>loadSurah(currentSurah);\n$('mushafStyle').addEventListener('change',e=>applyMushafStyle(e.target.value));\nconst savedMushafStyle=store.get('mushafStyle','kharraz');$('mushafStyle').value=savedMushafStyle;applyMushafStyle(savedMushafStyle);
+$('copyAyah').onclick=async()=>{if(!selectedAyah)return alert('حدد آية أولاً');await navigator.clipboard?.writeText(selectedAyah.text+' ﴿'+selectedAyah.number+'﴾');$('quranStatus').textContent='تم نسخ الآية المحددة.'};
+$('favoriteAyah').onclick=()=>{if(!selectedAyah)return alert('حدد آية أولاً');const a=store.get('favorites',[]);if(!a.some(x=>x.surah===selectedAyah.surah&&x.number===selectedAyah.number)){a.push(selectedAyah);store.set('favorites',a)}$('quranStatus').textContent='أضيفت الآية إلى المفضلة.'};
+$('shareAyah').onclick=async()=>{if(!selectedAyah)return alert('حدد آية أولاً');const text=selectedAyah.text+' — '+selectedAyah.name+': '+selectedAyah.number;if(navigator.share)await navigator.share({text});else{await navigator.clipboard?.writeText(text);alert('تم نسخ نص الآية لمشاركته.')}};
+function renderFavorites(){const list=store.get('favorites',[]);$('favoriteList').innerHTML='';if(!list.length){$('favoriteList').textContent='لا توجد آيات مفضلة بعد.';return}list.forEach((a,i)=>{const d=document.createElement('div');d.className='status';const p=document.createElement('p');p.textContent=a.text;const small=document.createElement('small');small.textContent=a.name+' · الآية '+digits(a.number);const b=document.createElement('button');b.className='action';b.textContent='حذف';b.onclick=()=>{list.splice(i,1);store.set('favorites',list);renderFavorites()};d.append(p,small,b);$('favoriteList').append(d)})}
+$('audioSurah').addEventListener('change',()=>playSurah());$('reciterRiwaya').addEventListener('change',()=>playSurah());
+let audioQueue=[],audioIndex=0;
+async function playSurah(){const edition=$('reciterRiwaya').value;const surah=$('audioSurah').value;try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+surah+'/'+edition);const j=await r.json();if(j.code!==200)throw Error();audioQueue=j.data.ayahs.map(a=>a.audio).filter(Boolean);audioIndex=0;if(!audioQueue.length)throw Error();$('audioPlayer').src=audioQueue[audioIndex];$('audioPlayer').play().catch(()=>{});}catch{$('audioPlayer').removeAttribute('src');alert('لم تتوفر تلاوة لهذه السورة حالياً.')}} 
+$('audioPlayer').addEventListener('ended',()=>{audioIndex++;if(audioIndex<audioQueue.length){$('audioPlayer').src=audioQueue[audioIndex];$('audioPlayer').play().catch(()=>{});}});
+$('audioSurah').value=1;
+const reviews=store.get('reviews',[]);function renderReviews(){const arr=store.get('reviews',[]);$('reviewLog').innerHTML='';arr.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='status';d.textContent=r.type+' · '+r.surah+' · الآيات '+r.from+'–'+r.to+' · '+r.date;$('reviewLog').append(d)});$('reviewProgress').textContent='عدد جلسات الحفظ والمراجعة المسجلة: '+arr.length}
+$('saveReview').onclick=()=>{const from=Number($('fromAyah').value),to=Number($('toAyah').value);if(from<1||to<from)return alert('تحقق من نطاق الآيات');const arr=store.get('reviews',[]);arr.push({surah:surahNames[Number($('reviewSurah').value)-1],from,to,type:$('reviewType').value,date:new Date().toLocaleDateString('ar')});store.set('reviews',arr);renderReviews()};
+const adhkar={morning:[['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ',1],['رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا',3],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100]],evening:[['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ',1],['رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا',3],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100]],sleep:[['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',1],['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',34]],tasbih:[['أَسْتَغْفِرُ اللَّهَ',100],['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',34]]};let dhikrIndex=0,dhikrCount=0;function showDhikr(){const item=adhkar[$('dhikrCategory').value][dhikrIndex%adhkar[$('dhikrCategory').value].length];$('dhikrText').textContent=item[0];$('dhikrHint').textContent='العدد المستهدف: '+digits(item[1]);$('dhikrCount').textContent=digits(dhikrCount)}$('dhikrCategory').onchange=()=>{dhikrIndex=0;dhikrCount=0;showDhikr()};$('dhikrPlus').onclick=()=>{const item=adhkar[$('dhikrCategory').value][dhikrIndex%adhkar[$('dhikrCategory').value].length];if(dhikrCount<item[1])dhikrCount++;showDhikr();store.set('dhikrProgress',{category:$('dhikrCategory').value,index:dhikrIndex,count:dhikrCount})};$('dhikrReset').onclick=()=>{dhikrCount=0;showDhikr()};showDhikr();
+$('calcQibla').onclick=()=>{const lat=Number($('lat').value)*Math.PI/180,lng=Number($('lng').value)*Math.PI/180,kLat=21.422487*Math.PI/180,kLng=39.826206*Math.PI/180;if(!$('lat').value||!$('lng').value||Math.abs(lat)>Math.PI/2||Math.abs(lng)>Math.PI)return alert('أدخل إحداثيات صحيحة');const y=Math.sin(kLng-lng),x=Math.cos(lat)*Math.tan(kLat)-Math.sin(lat)*Math.cos(kLng-lng);$('qiblaResult').textContent=Math.round((Math.atan2(y,x)*180/Math.PI+360)%360)+'° من الشمال'};
+$('fontSize').oninput=e=>{$('ayahText').style.fontSize=e.target.value+'px';store.set('fontSize',e.target.value)};$('saveSettings').onclick=()=>{store.set('settings',{riwaya:$('defaultRiwaya').value,script:$('scriptChoice').value,font:$('fontSize').value});$('quranStatus').textContent='تم حفظ الإعدادات.'};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');store.set('theme',document.body.classList.contains('light')?'light':'dark')};if(store.get('theme','dark')==='light')document.body.classList.add('light');$('fontSize').value=store.get('fontSize',25);$('ayahText').style.fontSize=$('fontSize').value+'px';
+const settings=store.get('settings',{});if(settings.riwaya)$('defaultRiwaya').value=settings.riwaya;if(settings.script)$('scriptChoice').value=settings.script;
+loadSurah(currentSurah);
+async function daily(){try{const r=await fetch('https://api.alquran.cloud/v1/ayah/'+(Math.floor(Math.random()*6236)+1)+'/quran-uthmani');const j=await r.json();if(j.code===200)$('dailyAyah').textContent='﴿ '+j.data.text+' ﴾ · '+j.data.surah.name+'، الآية '+digits(j.data.numberInSurah)}catch{$('dailyAyah').textContent='اقرأ وردك اليوم ولو بآيات قليلة؛ خير الأعمال أدومها.'}}daily();
+</script>
+  <script type="module" src="/src/speech.js"></script>
+</body></html>
